@@ -1,0 +1,29 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/settings.json
+.cursor/
+
+# BEIR downloads (reproducible via script)
+beir_data/
+
+# Local evaluation outputs (regenerate with run_beir_context_mismatch.py)
+*_results.json
+!docs/examples/sample_full_results.json
+dry_report.html
+full_report.html
+beir_metrics_report.html
+smoke_results.json

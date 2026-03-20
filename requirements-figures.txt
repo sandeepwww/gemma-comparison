@@ -1,0 +1,2 @@
+# Optional: regenerate README figures (pip install -r requirements-figures.txt)
+matplotlib>=3.8.0

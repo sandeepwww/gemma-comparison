@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>__HTML_TITLE__</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #1a2332;
+      --text: #e8eef4;
+      --muted: #8b9cb3;
+      --accent: #7dd3c0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2rem clamp(1rem, 4vw, 3rem);
+    }
+    h1 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      margin: 0 0 0.25rem 0;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+    }
+    .grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 900px) {
+      .grid { grid-template-columns: 1fr 1fr; align-items: start; }
+    }
+    .panel {
+      background: var(--panel);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .panel h2 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 0 0 1rem 0;
+      font-weight: 600;
+    }
+    canvas { max-height: 420px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      text-align: right;
+      padding: 0.5rem 0.6rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    tr:hover td { background: rgba(255,255,255,0.03); }
+  </style>
+</head>
+<body>
+  <h1>Retrieval metrics</h1>
+  <p class="sub">__SUBTITLE__</p>
+  <div class="grid">
+    <div class="panel">
+      <h2>Comparison (grouped bars)</h2>
+      <canvas id="chartMain"></canvas>
+    </div>
+    <div class="panel">
+      <h2>Numeric table</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Configuration</th>
+            __THEAD_CELLS__
+          </tr>
+        </thead>
+        <tbody>
+          __TBODY_ROWS__
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <script>
+    const labels = __CHART_LABELS_JSON__;
+    const datasets = __CHART_DATASETS_JSON__;
+    const ctx = document.getElementById('chartMain').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: { labels, datasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { color: '#c5d4e0', font: { family: 'DM Sans', size: 12 } }
+          }
+        },
+        scales: {
+          x: {
+            grid: { color: 'rgba(255,255,255,0.06)' },
+            ticks: { color: '#8b9cb3', maxRotation: 45, minRotation: 0 }
+          },
+          y: {
+            beginAtZero: true,
+            max: 1,
+            grid: { color: 'rgba(255,255,255,0.06)' },
+            ticks: { color: '#8b9cb3' }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

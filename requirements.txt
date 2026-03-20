@@ -1,0 +1,8 @@
+# Pin versions tested for EmbeddingGemma + BEIR on Apple Silicon (MPS).
+# PyTorch: install from https://pytorch.org if wheels for your Python/OS differ.
+torch>=2.2.0
+sentence-transformers>=3.3.0
+transformers>=4.46.0
+beir>=2.0.0
+tqdm>=4.66.0
+numpy>=1.26.0
